@@ -1,0 +1,54 @@
+{
+  "train_tickets": 420,
+  "test_tickets": 280,
+  "test_note": "Held-out phrasings disjoint from training templates.",
+  "intent_accuracy": 0.868,
+  "intent_macro_f1": 0.857,
+  "per_intent_accuracy": {
+    "billing": 1.0,
+    "refund": 0.475,
+    "order_status": 1.0,
+    "account_access": 1.0,
+    "technical_issue": 1.0,
+    "product_question": 1.0,
+    "cancellation": 0.6
+  },
+  "top_confusions": [
+    {
+      "true": "cancellation",
+      "predicted": "account_access",
+      "count": 16
+    },
+    {
+      "true": "refund",
+      "predicted": "product_question",
+      "count": 8
+    },
+    {
+      "true": "refund",
+      "predicted": "billing",
+      "count": 7
+    },
+    {
+      "true": "refund",
+      "predicted": "cancellation",
+      "count": 3
+    },
+    {
+      "true": "refund",
+      "predicted": "account_access",
+      "count": 3
+    }
+  ],
+  "faq_retrieval_top1": "10/10",
+  "escalation_precision": 1.0,
+  "escalation_recall": 1.0,
+  "auto_resolution_rate": 0.711,
+  "auto_resolved_intent_correct_rate": 0.894,
+  "honest_limits": [
+    "Synthetic templates share vocabulary with training data; real tickets will score lower.",
+    "Naive Bayes confidence is poorly calibrated; thresholds were chosen on synthetic probes, not production traffic.",
+    "FAQ answers are invented for this demo; no real policy, account lookup, or order system is connected.",
+    "Escalation rules are keyword based and will miss paraphrased anger or sensitive topics."
+  ]
+}
